@@ -1,17 +1,3 @@
-```mermaid
-stateDiagram-v2
-    [*] --> Pending : command sent
-    Pending --> Started : started
-    Pending --> Success : completed
-    Pending --> Failure : failed
-
-    Started --> Success : completed
-    Started --> Failure : failed
-
-    Success --> [*]
-    Failure --> [*]
-```
-
 ## What happens when a message arrives
 
 **Rule 1: a final state never changes. If it's a final state and something else comes in as a state change - always Ignore**
@@ -30,3 +16,16 @@ stateDiagram-v2
 | `Success`     | Ignore            | Ignore              | Ignore           |
 | `Failure`     | Ignore            | Ignore              | Ignore           |
 
+```mermaid
+stateDiagram-v2
+    [*] --> Pending : command sent
+    Pending --> Started : started
+    Pending --> Success : completed
+    Pending --> Failure : failed
+
+    Started --> Success : completed
+    Started --> Failure : failed
+
+    Success --> [*]
+    Failure --> [*]
+```
